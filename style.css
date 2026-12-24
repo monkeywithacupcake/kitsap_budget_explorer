@@ -188,6 +188,8 @@ thead th { color: var(--muted); font-weight: 600; }
 .glossary dd { margin: 0; color: var(--muted); }
 
 .foot { text-align: center; color: var(--muted); font-size: 12.5px; padding: 18px; border-top: 1px solid var(--line); }
+.foot span { display: block; }
+.foot span + span { margin-top: 4px; }
 
 @media (max-width: 820px) {
   .intro, .grid-2 { grid-template-columns: 1fr; }
