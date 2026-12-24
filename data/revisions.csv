@@ -1,0 +1,125 @@
+department,fund,item,measure,table,year,book_2021,book_2022,book_2023,book_2024,book_2025
+Assessor,General Fund,Property Tax Distribution,fte,program,2021,,,21.2,23.4,23.4
+Auditor,General Fund,Recording Marriage and Business Licenses,fte,program,2021,,,3.4,4.9,4.9
+Community Development,Special Revenue,Development Engineering,fte,program,2021,,,11.95,13,13
+Community Development,Special Revenue,Permitting,fte,program,2021,,,41.35,42.5,42.5
+County Commissioners,General Fund,Legislative and Executive Authority,fte,program,2021,,,11.08,,13.08
+District Court,General Fund,District Court,fte,program,2021,,,18,22,22
+Emergency Management,General Fund,Washington State Region 2 Homeland Security,revenue,program,2017,991327,751261,,,
+Emergency Management,General Fund,Washington State Region 2 Homeland Security,expense,program,2017,1119911,887543,,,
+Emergency Management,General Fund,Washington State Region 2 Homeland Security,revenue,program,2018,815483,657123,,,
+Emergency Management,General Fund,Washington State Region 2 Homeland Security,expense,program,2018,862965,702316,,,
+Human Resources,General Fund,Human Resources Management,revenue,program,2018,1176,1176,0,,
+Human Resources,General Fund,Human Resources Management,expense,program,2018,1065086,1065086,899035,,
+Human Resources,General Fund,Human Resources Management,revenue,program,2019,1,1,1176,,
+Human Resources,General Fund,Human Resources Management,expense,program,2019,1102127,1102127,1065086,,
+Human Resources,General Fund,Human Resources Management,revenue,program,2020,,0,1,50,
+Human Resources,General Fund,Human Resources Management,expense,program,2020,,1020870,1102127,1532694,
+Human Resources,General Fund,Human Resources Management,fte,program,2020,,9,9,13,
+Human Resources,General Fund,Human Resources Management,expense,program,2021,,,1020870,1489362,1489362
+Human Resources,General Fund,Human Resources Management,fte,program,2021,,,9,13.2,13.2
+Human Resources,General Fund,Labor Relations,expense,program,2018,305987,305987,292926,,
+Human Resources,General Fund,Labor Relations,expense,program,2019,247414,247414,305987,,
+Human Resources,General Fund,Labor Relations,expense,program,2020,,207842,247414,,
+Human Resources,General Fund,Training and Development Services,revenue,program,2018,1015,1015,0,,
+Human Resources,General Fund,Training and Development Services,expense,program,2018,222558,222558,193818,,
+Human Resources,General Fund,Training and Development Services,revenue,program,2019,1100,1100,1015,,
+Human Resources,General Fund,Training and Development Services,expense,program,2019,304933,304933,222558,,
+Human Resources,General Fund,Training and Development Services,revenue,program,2020,,50,1100,,
+Human Resources,General Fund,Training and Development Services,expense,program,2020,,303983,304933,,
+Human Services,Special Revenue,Aging and Long Term Care,fte,program,2021,,,34.7,36.7,36.7
+Human Services,Special Revenue,Behavioral Health Services,revenue,program,2018,63187094,63480134,63480134,,
+Human Services,Special Revenue,Behavioral Health Services,revenue,program,2019,63519934,63645621,63645621,,
+Human Services,Special Revenue,Behavioral Health Services,revenue,program,2020,,14585578,14612972,14612972,
+Human Services,Special Revenue,Behavioral Health Services,expense,program,2020,,17295243,17338394,17338394,
+Human Services,Special Revenue,Behavioral Health Services,fte,program,2020,,10.15,10.15,11.45,
+Human Services,Special Revenue,Behavioral Health Services,fte,program,2021,,,10.15,11.65,11.65
+Human Services,Special Revenue,Housing and Homelessness,fte,program,2021,,,2.15,5.15,5.15
+Human Services,Special Revenue,Kitsap Recovery Center,fte,program,2021,,,28.6,31.8,31.8
+Information Services,Internal Service,Computer & Network Services,fte,program,2021,,,13.6,,15.1
+Juvenile,General Fund,Juvenile Court Services,fte,program,2019,,9.59,11.42,,
+Juvenile,General Fund,Juvenile Court Services,revenue,program,2020,,738601,738601,1019485,
+Juvenile,General Fund,Juvenile Court Services,expense,program,2020,,1606262,1606262,2961890,
+Juvenile,General Fund,Juvenile Court Services,fte,program,2020,,10.5,9.59,23,
+Juvenile,General Fund,Juvenile Court Services,revenue,program,2021,,,640188,1027119,1027119
+Juvenile,General Fund,Juvenile Court Services,expense,program,2021,,,1500625,2911975,2911975
+Juvenile,General Fund,Juvenile Court Services,fte,program,2021,,,10.5,24,24
+Juvenile,General Fund,Juvenile Family Court Services,fte,program,2019,,13.5,11.58,,
+Juvenile,General Fund,Secure Detention,revenue,program,2017,1453719,1484910,,,
+Juvenile,General Fund,Secure Detention,expense,program,2017,3069268,3765452,,,
+Juvenile,General Fund,Secure Detention,revenue,program,2018,1544877,1624696,1624696,,
+Juvenile,General Fund,Secure Detention,expense,program,2018,3063350,3801607,3801607,,
+Juvenile,General Fund,Secure Detention,revenue,program,2019,2593498,2705702,2705702,,
+Juvenile,General Fund,Secure Detention,expense,program,2019,3023861,3678338,3678338,,
+Medical Examiner,General Fund,Autopsy,revenue,program,2022,,,,213114,243564
+Parks,General Fund,Administration Program,fte,program,2020,,9.15,7.67,9.15,
+Parks,General Fund,Administration Program,fte,program,2021,,,7.75,9,9
+Parks,General Fund,Events Program,fte,program,2020,,6,10,6,
+Parks,General Fund,Maintenance & Operations Program,fte,program,2019,20,20,18,,
+Parks,General Fund,Maintenance & Operations Program,fte,program,2020,,23.6,20,23.6,
+Parks,General Fund,Maintenance & Operations Program,fte,program,2021,,,21.6,23,23
+Prosecutor,Special Revenue,Crime Victim Witness Fund,fte,program,2019,2,2,0,,
+Prosecutor,Special Revenue,Crime Victim Witness Fund,fte,program,2020,,0,2,2,
+Prosecutor,Special Revenue,Crime Victim Witness Fund,fte,program,2021,,,0,2,2
+Prosecutor,General Fund,Criminal: Special Assault Unit,revenue,program,2018,145429,145429,154474,,
+Prosecutor,General Fund,Criminal: Special Assault Unit,expense,program,2018,1007153,1007153,1058706,,
+Public Defense,General Fund,Public Defense,fte,program,2018,14.1,14.1,12.1,,
+Public Works: Roads,Special Revenue,Engineering,revenue,program,2017,3125120,0,,,
+Public Works: Roads,Special Revenue,Engineering,revenue,program,2018,3615089,0,0,,
+Public Works: Roads,Special Revenue,Engineering,revenue,program,2019,3880819,0,0,,
+Public Works: Roads,Special Revenue,Engineering,revenue,program,2021,,,3182913,0,0
+Public Works: Roads,Special Revenue,Road Maintenance,revenue,program,2017,12273772,0,,,
+Public Works: Roads,Special Revenue,Road Maintenance,revenue,program,2018,12683101,0,0,,
+Public Works: Roads,Special Revenue,Road Maintenance,revenue,program,2019,13329718,0,0,,
+Public Works: Roads,Special Revenue,Road Maintenance,revenue,program,2021,,,13713589,0,0
+Public Works: Roads,Special Revenue,"Support Services, Administration & Management",revenue,program,2017,6906107,26450168,,,
+Public Works: Roads,Special Revenue,"Support Services, Administration & Management",revenue,program,2018,7060853,27541879,27541879,,
+Public Works: Roads,Special Revenue,"Support Services, Administration & Management",revenue,program,2019,6833617,28073152,28073152,,
+Public Works: Roads,Special Revenue,"Support Services, Administration & Management",expense,program,2022,,,,9064796,9336851
+Public Works: Roads,Special Revenue,Traffic and Transportation,revenue,program,2017,4145168,0,,,
+Public Works: Roads,Special Revenue,Traffic and Transportation,revenue,program,2018,4182836,0,0,,
+Public Works: Roads,Special Revenue,Traffic and Transportation,revenue,program,2019,4028997,0,0,,
+Public Works: Roads,Special Revenue,Traffic and Transportation,revenue,program,2021,,,3526515,0,0
+Public Works: Sewer,Enterprise,Administration,revenue,program,2017,8087207,0,,,
+Public Works: Sewer,Enterprise,Administration,revenue,program,2018,6925970,0,0,,
+Public Works: Sewer,Enterprise,Administration,revenue,program,2019,12412751,0,0,,
+Public Works: Sewer,Enterprise,Collections,revenue,program,2017,1938157,0,,,
+Public Works: Sewer,Enterprise,Collections,revenue,program,2018,1944173,0,0,,
+Public Works: Sewer,Enterprise,Collections,revenue,program,2019,1949398,0,0,,
+Public Works: Sewer,Enterprise,Engineering,revenue,program,2017,715674,0,,,
+Public Works: Sewer,Enterprise,Engineering,revenue,program,2018,782251,0,0,,
+Public Works: Sewer,Enterprise,Engineering,revenue,program,2019,782736,0,0,,
+Public Works: Sewer,Enterprise,Maintenance,revenue,program,2017,2497946,0,,,
+Public Works: Sewer,Enterprise,Maintenance,revenue,program,2018,2611932,0,0,,
+Public Works: Sewer,Enterprise,Maintenance,revenue,program,2019,2864694,0,0,,
+Public Works: Sewer,Enterprise,Operations,revenue,program,2017,4388158,17627143,,,
+Public Works: Sewer,Enterprise,Operations,revenue,program,2018,4599319,16863644,16863644,,
+Public Works: Sewer,Enterprise,Operations,revenue,program,2019,4779367,22788946,22788946,,
+Public Works: Solid Waste,Enterprise,Administration,revenue,program,2017,1343894,1944274,,,
+Public Works: Solid Waste,Enterprise,Administration,revenue,program,2018,1543955,2224099,2224099,,
+Public Works: Solid Waste,Enterprise,Administration,revenue,program,2019,1413354,2101256,2101256,,
+Public Works: Solid Waste,Enterprise,Clean Kitsap,expense,program,2019,326708,308364,308364,,
+Public Works: Solid Waste,Enterprise,Clean Kitsap,fte,program,2021,,,0,2,2
+Public Works: Solid Waste,Enterprise,Landfill Management,revenue,program,2017,111091,0,,,
+Public Works: Solid Waste,Enterprise,Landfill Management,revenue,program,2018,119980,0,0,,
+Public Works: Solid Waste,Enterprise,Landfill Management,revenue,program,2019,128881,0,0,,
+Public Works: Solid Waste,Enterprise,RAGF Operations,revenue,program,2017,1915661,1155012,,,
+Public Works: Solid Waste,Enterprise,RAGF Operations,expense,program,2017,1349522,735796,,,
+Public Works: Solid Waste,Enterprise,RAGF Operations,revenue,program,2018,1933606,1916902,1916902,,
+Public Works: Solid Waste,Enterprise,RAGF Operations,expense,program,2018,1365334,1361364,1361364,,
+Public Works: Solid Waste,Enterprise,"Waste Reduction, Recycling & Litter",revenue,program,2017,489289,0,,,
+Public Works: Solid Waste,Enterprise,"Waste Reduction, Recycling & Litter",revenue,program,2018,560164,0,0,,
+Public Works: Solid Waste,Enterprise,"Waste Reduction, Recycling & Litter",revenue,program,2019,559021,0,0,,
+Public Works: Stormwater,Enterprise,Kitsap Conservation District,revenue,program,2021,,,1242906,0,0
+Public Works: Stormwater,Enterprise,Kitsap Public Utility District,expense,program,2018,270000,27000,27000,,
+Public Works: Stormwater,Enterprise,Program Administration,expense,program,2018,1638815,1626336,1626336,,
+Public Works: Stormwater,Enterprise,Washington State University Extension,revenue,program,2021,,,151529,0,0
+Sheriff,General Fund,Civil & Records,fte,program,2020,,28.25,21.75,30.25,
+Sheriff,General Fund,Corrections,fte,program,2019,104.25,104.25,99.25,,
+Sheriff,General Fund,Detectives,fte,program,2018,23,23,20,,
+Sheriff,General Fund,Detectives,fte,program,2020,,26,24,27,
+Sheriff,General Fund,Grants,fte,program,2020,,2,0,2,
+Sheriff,General Fund,Patrol,fte,program,2019,90,90,88,,
+Sheriff,General Fund,Patrol,fte,program,2020,,91,90,89,
+Sheriff,General Fund,Patrol,fte,program,2021,,,87,91,91
+Treasurer,General Fund,Tax Collections,fte,program,2020,,9.7,9.7,8.55,

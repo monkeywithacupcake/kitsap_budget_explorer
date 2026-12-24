@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitsap County Budget Explorer</title>
+<meta name="description" content="Explore Kitsap County, WA's budget: where the money goes, how spending and staffing have changed since 2016, what each department does, and how the county's forecasts compare with what happened.">
+<meta property="og:title" content="Kitsap County Budget Explorer">
+<meta property="og:description" content="Where Kitsap County's money goes, and how that has changed, from the county's own budget documents.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='14' width='6' height='14' rx='1.5' fill='%23257de0'/%3E%3Crect x='13' y='8' width='6' height='20' rx='1.5' fill='%230b5d6b'/%3E%3Crect x='22' y='18' width='6' height='10' rx='1.5' fill='%23f47230'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=dev">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1><a href="#overview">Kitsap County Budget Explorer</a></h1>
+    <p>Where the county's money goes, and how that has changed</p>
+  </div>
+  <nav class="sections" aria-label="Sections">
+    <a href="#where">Where it goes</a>
+    <a href="#trends">Over time</a>
+    <a href="#departments">Departments</a>
+    <a href="#forecasts">Forecasts</a>
+    <a href="#involved">Get involved</a>
+    <a href="#about">About the data</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ============================================================ overview -->
+  <section id="overview" class="intro">
+    <div class="intro-text">
+      <h2 class="lede">Kitsap County adopted a budget of <span id="hero-total">…</span> for <span class="hero-year">2025</span>.</h2>
+      <p>That pays for the Sheriff and jail, courts, roads, parks, sewers, elections, property assessment, human services and more, for about <span id="hero-pop">…</span> residents. Most of it is restricted to a specific purpose by law, such as road taxes or sewer fees. The part the commissioners can direct freely is the <strong>General Fund</strong>, and that's where most budget debates happen.</p>
+    </div>
+    <div class="tiles" id="tiles" aria-live="polite"></div>
+    <aside class="scope" aria-labelledby="scope-title">
+      <h3 id="scope-title">This is Kitsap County government's budget, not your whole tax bill</h3>
+      <p>Your property and sales taxes also pay for separate local governments that set their own budgets: <strong>school districts, cities, fire districts, Kitsap Transit, port districts, the Kitsap Regional Library</strong> and others. Their budgets aren't included here. The county's own payments to some of them, such as its contribution to the Kitsap Public Health District, do count as county spending.</p>
+      <p>Which of these you pay for depends on where you live. A home near Silverdale, outside any city, pays the county road levy and a fire district levy. A home in Bremerton pays the City of Bremerton's levy instead, which covers the city's roads and fire department. Both will also have some portion directed to the area school district; Schools usually take the largest share of a property tax bill.</p>
+      <p><strong>Kitsap Transit</strong> is a separate agency with its own board. It's paid for mainly by its own sales tax, fares and grants, not by the county budget. The transit sales tax is collected at the register along with the county's, but it goes to Kitsap Transit.</p>
+      <p class="note">More: <a href="https://www.kitsap.gov/assessor/Pages/default.aspx">Kitsap County Assessor</a> (property values, taxing districts and levy rates) · <a href="https://www.kitsaptransit.com/">Kitsap Transit</a> · <a href="https://portal.sao.wa.gov/FIT/">State Auditor's Financial Intelligence Tool</a> (finances of every local government in Washington).</p>
+    </aside>
+  </section>
+
+  <!-- ======================================================= where it goes -->
+  <section id="where">
+    <div class="section-head">
+      <h2>Where the money goes</h2>
+      <label class="control">Budget year
+        <select id="year"></select>
+      </label>
+    </div>
+
+    <article class="card">
+      <div class="card-head">
+        <h3 id="where-title">All county funds, by type</h3>
+        <div class="seg-control" role="radiogroup" aria-label="Show">
+          <button type="button" role="radio" data-view="all" aria-checked="true">All funds · <span id="sw-all">…</span></button>
+          <button type="button" role="radio" data-view="gf" aria-checked="false">General Fund · <span id="sw-gf">…</span></button>
+        </div>
+      </div>
+      <p class="sub" id="funds-sub"></p>
+      <div id="funds-bar"></div>
+      <div id="funds-legend"></div>
+      <p class="note" id="funds-hint"></p>
+
+      <div id="view-all">
+        <label class="check"><input type="checkbox" id="exclude-isf"> Leave out internal service funds (money departments pay each other for shared services, which would otherwise count twice)</label>
+        <h4>Largest funds</h4>
+        <div id="funds-top"></div>
+        <div id="funds-table"></div>
+      </div>
+
+      <div id="view-gf" hidden>
+        <h4>General Fund, by department</h4>
+        <p class="sub">Colors show the service area.</p>
+        <div id="gf-legend"></div>
+        <div id="gf-bars"></div>
+        <p class="note">Select a department to see its programs and staff. "General Administration &amp; Operations" holds county-wide costs: memberships, payments to partner agencies such as the Kitsap Public Health District, Humane Society and WSU Extension, utilities for county buildings, and contributions to other county funds.</p>
+        <div id="gf-table"></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>General Fund, where the money comes from</h3>
+      <p class="sub" id="rev-year-sub"></p>
+      <div id="rev-year-bars"></div>
+      <p class="note">"Intergovernmental" is money from the state and federal governments and from cities and tribes that contract for county services, such as jail beds and court services. "Miscellaneous &amp; other" is mostly interest on the county's cash and transfers in from other county funds.</p>
+      <div id="rev-year-table"></div>
+    </article>
+  </section>
+
+  <!-- ========================================================= over time -->
+  <section id="trends">
+    <div class="section-head">
+      <h2>How it has changed</h2>
+      <div class="control seg-control" role="radiogroup" aria-label="Show dollars as">
+        <button type="button" role="radio" data-mode="nominal" aria-checked="true">As reported</button>
+        <button type="button" role="radio" data-mode="real" aria-checked="false">Adjusted for inflation</button>
+        <button type="button" role="radio" data-mode="percap" aria-checked="false">Per resident</button>
+      </div>
+    </div>
+    <p class="mode-note" id="mode-note"></p>
+
+    <article class="card">
+      <h3>General Fund spending by service area</h3>
+      <p class="sub"><span id="trend-sub-years">Actual spending.</span> <span class="hatch-key" aria-hidden="true"></span> Striped columns are adopted budgets: the plan, not yet what was spent.</p>
+      <div id="trend-legend"></div>
+      <div id="trend-chart" class="chart"></div>
+      <p class="note">In 2025, Facilities moved out of the General Fund into an internal service fund, so it no longer appears here.</p>
+      <p class="insight" id="trend-insight"></p>
+      <div id="trend-table"></div>
+    </article>
+
+    <article class="card">
+      <h3>Where General Fund money comes from</h3>
+      <p class="sub"><span id="rev-sub-years">Actual revenue.</span> <span class="hatch-key" aria-hidden="true"></span> Striped columns are adopted budgets.</p>
+      <div id="rev-legend"></div>
+      <div id="rev-chart" class="chart"></div>
+      <p class="insight" id="rev-insight"></p>
+      <div id="rev-table"></div>
+    </article>
+
+    <article class="card">
+      <h3>County staff</h3>
+      <p class="sub" id="staff-sub">Authorized full-time-equivalent positions (FTEs) on January 1 of each year. Two half-time jobs count as one FTE.</p>
+      <div id="staff-legend"></div>
+      <div id="staff-chart" class="chart"></div>
+      <div id="staff-table"></div>
+    </article>
+  </section>
+
+  <!-- ======================================================= departments -->
+  <section id="departments">
+    <div class="section-head">
+      <h2>Department detail</h2>
+      <label class="control">Department
+        <select id="dept"></select>
+      </label>
+    </div>
+    <article class="card">
+      <div class="dept-head">
+        <div>
+          <h3 id="dept-name"></h3>
+          <p class="sub" id="dept-sub"></p>
+        </div>
+        <div class="tiles small" id="dept-tiles"></div>
+      </div>
+      <p class="note" id="dept-deck"></p>
+      <h4 id="dept-chart-title">Spending by program, all funds</h4>
+      <p class="sub" id="dept-chart-sub">Actual spending through 2023; striped columns are adopted budgets.</p>
+      <div id="dept-legend"></div>
+      <div id="dept-chart" class="chart"></div>
+      <div id="dept-table"></div>
+      <h4>Programs</h4>
+      <div id="dept-programs"></div>
+    </article>
+  </section>
+
+  <!-- ========================================================= forecasts -->
+  <section id="forecasts">
+    <div class="section-head">
+      <h2>The forecasts vs. what happened</h2>
+    </div>
+    <article class="card">
+      <h3>General Fund reserve (ending fund balance)</h3>
+      <p class="sub">Each budget book includes a six-year forecast, and the county showed a newer one at the September 2026 budget hearings. Each teal line is one forecast, and the newest ones stand out most; the dark line is what actually happened. The reserve is the cushion for emergencies and cash flow. The Government Finance Officers Association recommends keeping at least two months of revenue, about $21 million for Kitsap.</p>
+      <div id="fc-legend"></div>
+      <div id="fc-chart" class="chart"></div>
+      <p class="insight" id="fc-insight"></p>
+      <div id="fc-table"></div>
+    </article>
+    <article class="card">
+      <h3>Projected gap between revenue and spending</h3>
+      <p class="sub">Revenue minus spending in each forecast. Below zero means the county planned to spend more than it takes in and cover the difference from the reserve. Each book balances its own budget year, sometimes by drawing on the reserve.</p>
+      <div id="gap-chart" class="chart"></div>
+      <div id="gap-table"></div>
+    </article>
+  </section>
+
+  <!-- ====================================================== get involved -->
+  <section id="involved">
+    <div class="section-head"><h2>Get involved</h2></div>
+    <div class="grid-2">
+      <article class="card">
+        <h3>How the budget gets made</h3>
+        <ol class="timeline">
+          <li><b>First:</b> The Budget Office sends departments a "call letter" with instructions and targets, and updates the revenue forecast.</li>
+          <li><b>Then:</b> Departments submit their requests.</li>
+          <li><b>Fall:</b> Departments present to the Board of County Commissioners at public budget hearings.</li>
+          <li><b>Early December:</b> A public hearing, then the commissioners adopt the next year's budget. The 2027 budget was adopted December 7, 2026.</li>
+          <li><b>All year:</b> The budget is amended each quarter, and staff give a monthly budget status report at the commissioners' work-study session on the fourth Wednesday.</li>
+        </ol>
+        <p class="note">For the 2027 budget, the county posted each department's hearing presentation and the vacancy report on its <a href="https://www.kitsap.gov/das/Pages/bgt.aspx">Budget &amp; Finance page</a>.</p>
+      </article>
+      <article class="card">
+        <h3>Ways to weigh in</h3>
+        <ul class="actions">
+          <li><a href="https://www.kitsap.gov/das/Pages/bgt.aspx">County Budget &amp; Finance page</a>: budget books, adopted budgets, amendments and hearing materials.</li>
+          <li><a href="https://agendasuite.org/iip/kitsap">Commissioners' meeting agendas</a>: find budget items and public comment opportunities.</li>
+          <li><a href="https://bremerton.vod.castus.tv/vod/?nav=recent">Recordings of past budget hearings</a> (BKAT).</li>
+          <li><a href="https://app.powerbigov.us/view?r=eyJrIjoiNzA2MjIwMWUtNmM2Yy00YjczLTliOWMtYmNiOTllMmFhZmJlIiwidCI6ImFmNzUzYjk0LTQxNTktNDRlMS04OWU4LTNjYWU1N2I5NGU1YyJ9">County financial dashboard</a>: account-level detail, from the county.</li>
+          <li><a href="https://app.powerbigov.us/view?r=eyJrIjoiNjEzNmMyMzEtMGIzOS00MGE5LTk3MzItYTE1MzcwNjg2MjA5IiwidCI6ImFmNzUzYjk0LTQxNTktNDRlMS04OWU4LTNjYWU1N2I5NGU1YyJ9">Kitsap Budget 101</a>: the county's own explainer of the budget process.</li>
+        </ul>
+        <h4>Questions worth asking</h4>
+        <ul class="questions">
+          <li>The forecasts show spending growing faster than revenue. What is the plan: new revenue, cuts, or both?</li>
+          <li>Law and justice is about three quarters of the General Fund. Which of those services does state law require, and which are local choices?</li>
+          <li>How are departments doing on their performance measures? Are the targets realistic?</li>
+          <li>How many authorized positions are vacant, and what does that do to service?</li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="card">
+      <h3>Words you'll hear</h3>
+      <dl class="glossary">
+        <dt>General Fund</dt><dd>The county's main operating fund, paid mostly by property and sales taxes. It can be spent on any lawful county purpose.</dd>
+        <dt>Special revenue fund</dt><dd>Money that law or voters restrict to one purpose, such as the road levy, the mental health sales tax, or the 911 excise tax.</dd>
+        <dt>Enterprise fund</dt><dd>A service paid by its users' fees and run like a business: sewer, solid waste, stormwater.</dd>
+        <dt>Internal service fund</dt><dd>A fund that serves other county departments (vehicles, IT, insurance, employee benefits), which pay it from their own budgets. Adding these to the total counts the same dollars twice.</dd>
+        <dt>Adopted budget vs. actual</dt><dd>The adopted budget is the plan approved in December. Actuals are what was really spent, published in later budget books. The two often differ.</dd>
+        <dt>Fund balance (reserve)</dt><dd>Money left at the end of a year that carries into the next: the county's cushion.</dd>
+        <dt>FTE</dt><dd>Full-time equivalent. One full-time position, or two half-time ones.</dd>
+        <dt>Interfund payments</dt><dd>What a department pays other county funds for services such as IT, vehicles, buildings and insurance.</dd>
+      </dl>
+    </article>
+  </section>
+
+  <!-- ===================================================== about the data -->
+  <section id="about">
+    <div class="section-head"><h2>About the data</h2></div>
+    <article class="card prose">
+      <p>Every number here comes from Kitsap County's own budget documents: <span id="book-links"></span>. Each <strong>budget book</strong> reports the current and prior year's budget and up to four years of actual results, so together they reach back to 2016. The county hasn't published a budget book since 2025. For 2026 and 2027 the site uses the <strong>budget resolutions</strong> the commissioners adopted, which list every fund's budget and the General Fund by department, including actual results for 2024 and 2025. The resolutions don't break departments into programs or list staff, so those views stop at 2025. Population comes from the <a href="https://ofm.wa.gov/data-research/population-demographics/estimates/april-1-official/">Washington Office of Financial Management</a>, and inflation from the <a href="https://data.bls.gov/timeseries/CUURS49DSA0">Seattle-area Consumer Price Index</a> (BLS). Inflation-adjusted figures are in 2025 dollars.</p>
+      <h4>How the numbers were chosen</h4>
+      <ul>
+        <li><b>Actual spending</b> for a year comes from the newest book or resolution that reports it, because the county sometimes restates past years. <a href="data/revisions.csv">Every figure that differs between books</a> is listed.</li>
+        <li><b>A year's budget</b> is the adopted budget printed in that year's book or resolution. It doesn't include amendments made during the year.</li>
+        <li><b>The newest forecast</b> is the "status quo services" table from the September 2026 budget hearings. It shows revenue, spending and the reserve from 2025 through 2029, before the final 2027 budget was adopted.</li>
+        <li><b>General Fund departments</b> come from the books' "Expenses by Department/Office" tables. <b>Programs</b> come from each program's page. A few programs the county renamed are combined; reorganized programs, such as the Prosecutor's 2024 restructuring, are shown separately.</li>
+        <li><b>General Fund revenue by source</b> comes from the revenue lines of each book's forecast and from the resolutions' revenue-by-account tables, grouped the same way. Property tax includes timber excise tax, which is paid in place of property tax on timber land. The resolutions combine miscellaneous revenue with transfers from other funds, so the site does too.</li>
+        <li><b>What's not included:</b> school districts, cities, fire districts, Kitsap Transit, ports, the library district and other local governments that get a share of local taxes. They're separate governments with their own budgets. Payments the county makes to them are included as county spending.</li>
+        <li><b>Per resident</b> uses Kitsap's total population. Many county services, such as roads, planning and the Sheriff's patrol, mainly serve the roughly 185,000 residents outside cities.</li>
+      </ul>
+      <h4>Known problems in the source books</h4>
+      <ul>
+        <li>The 2021 book's "Revenue by Department" table repeats its expense table, so it isn't used.</li>
+        <li>Some pages of the 2024 book use a font that can't be read as text. Those departments' figures come from the 2023 and 2025 books instead.</li>
+        <li>The 2023 book shows Human Resources' history shifted by one year compared with the 2021 and 2022 books.</li>
+      </ul>
+      <p>This site is an independent project of <a href="https://housing.openkitsap.org">OpenKitsap</a>. It isn't affiliated with Kitsap County. Spot a mistake? The <a href="data/budget.json">full data file</a> and the scripts that build it are public, so every figure can be checked against the budget books. Please let us know.</p>
+      <p class="muted" id="generated"></p>
+    </article>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Kitsap County Budget Explorer · an <a href="https://housing.openkitsap.org">OpenKitsap</a> project · not an official county site</span>
+</footer>
+
+<script type="module" src="app.js?v=dev"></script>
+</body>
+</html>

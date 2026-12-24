@@ -1,0 +1,10 @@
+.venv/
+build/
+_site/
+__pycache__/
+.DS_Store
+# The budget book PDFs (90+ MB) are re-downloadable: scripts/fetch_books.py
+budget_books/
+# original budget exploration
+archive
+.claude
